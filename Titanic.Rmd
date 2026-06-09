@@ -1,0 +1,221 @@
+---
+title: "Actividad 2 -  UD02"
+author: "Maria Herrera"
+date: "2026-06-09"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+```text
+ACTIVIDAD_2_UD2.Rmd
+```
+
+# Actividad 2 - Dataset Titanic
+
+## 1. Carga de librerías
+
+```{r librerias}
+install.packages("titanic")
+install.packages("ggplot2")
+install.packages("dplyr")
+
+library(titanic)
+library(ggplot2)
+library(dplyr)
+```
+## 1. Cargar el dataset Titanic y hacer un sumario
+
+```{r}
+install.packages("titanic")
+```
+
+```{r cargar-dataset}
+library(titanic)
+
+data("titanic_train")
+
+df <- titanic_train
+
+head(df)
+dim(df)
+str(df)
+summary(df)
+
+```
+## Conclusion: El dataset Titanic contiene información sobre los pasajeros, incluyendo variables como supervivencia, clase del billete, sexo, edad, tarifa pagada y puerto de embarque. El sumario permite observar la estructura general de los datos, los tipos de variables y la existencia de valores perdidos, especialmente en la variable Age.
+
+## 2. Transformar las variables que sean factores en factores. Si son ordinales, usar ordered para crear factores ordenados. Es importante usar lapply. Transformar variables categoricas en factores. 
+## Transformar las variables que sean categoricas en factores. Si son ordinales, usar ordered para crear factores ordenados. Es importante usar lapply.
+
+```{r transformar-factores}
+vars_factor <- c("Survived", "Sex", "Embarked")
+
+df[vars_factor] <- lapply(df[vars_factor], factor)
+
+df$Pclass <- ordered(
+  df$Pclass,
+  levels = c(1, 2, 3),
+  labels = c("Primera", "Segunda", "Tercera")
+)
+
+df$Survived <- factor(
+  df$Survived,
+  levels = c(0, 1),
+  labels = c("No sobrevivió", "Sobrevivió")
+)
+
+str(df)
+summary(df)
+```
+##Conclusion: Se han transformado las variables categóricas en factores usando lapply. La variable Pclass se ha convertido en factor ordenado porque representa una jerarquía entre primera, segunda y tercera clase.
+
+## 3. Representar en un qplot la edad frente a la tarifa; y en un segundo qplot, lo mismo, pero con la clave de la clase en la que viajaban. Representarlo, a su vez, factorizándolo (aplicando faceting) por sex y embarked.
+
+##  - Edad frente a tarifa
+
+```{r edad-tarifa}
+qplot(
+  x = Age,
+  y = Fare,
+  data = df,
+  geom = "point",
+  main = "Edad frente a tarifa",
+  xlab = "Edad",
+  ylab = "Tarifa"
+)
+```
+## Conclusion: Se observa que la mayoría de pasajeros pagó tarifas bajas. También existen algunos valores extremos con tarifas muy elevadas. Puede aparecer un aviso porque la variable Age contiene valores perdidos.
+
+##  - Edad frente a tarifa según clase
+
+```{r edad-tarifa-clase}
+qplot(
+  x = Age,
+  y = Fare,
+  data = df,
+  color = Pclass,
+  geom = "point",
+  main = "Edad frente a tarifa según clase",
+  xlab = "Edad",
+  ylab = "Tarifa"
+)
+```
+## Conclusion: La primera clase concentra las tarifas más altas, mientras que la tercera clase se agrupa principalmente en tarifas más bajas. Esto muestra una relación clara entre clase del pasajero y tarifa pagada.
+
+##  - Faceting por Sex y Embarked
+```{r edad-tarifa-faceting}
+qplot(
+  x = Age,
+  y = Fare,
+  data = df,
+  color = Pclass,
+  geom = "point",
+  facets = Sex ~ Embarked,
+  main = "Edad frente a tarifa por sexo y puerto de embarque",
+  xlab = "Ëdad",
+  ylab = "Tarifa",
+)
+```
+## Conclusion: El faceting permite comparar la relación entre edad y tarifa separando los datos por sexo y puerto de embarque. En general, las tarifas más elevadas siguen estando asociadas a pasajeros de primera clase.
+
+## 4. Pintar un boxplot de la edad agrupado según sex.
+
+```{r boxplot-edad-sexo}
+qplot(
+  x = Sex,
+  y = Age,
+  data = df,
+  geom = "boxplot",
+  main = "Distribucion de eda segun sexo",
+  xlab = "Sexo",
+  ylab = "Edad",
+)
+```
+## Conclusion: El boxplot permite comparar la distribución de edad entre hombres y mujeres. Las medianas son relativamente parecidas, aunque pueden observarse diferencias en la dispersión y algunos valores extremos.
+
+## 5. Pintar un barplot que represente la supervivencia en cada pclass coloreando las barras según esta.
+
+## Supervivencia por cada clase 
+```{r}
+qplot(
+  x = Pclass,
+  data = df,
+  fill = Survived,
+  geom = "bar",
+  main = "Supervivencia segun la clase",
+  xlab = "Clase",
+  ylab = "Numero de pasajeros"
+)
+```
+## Conclusion: La supervivencia varía según la clase. En primera clase se observa una mayor proporción de supervivientes, mientras que en tercera clase hay una mayor cantidad de pasajeros que no sobrevivieron.
+
+## 6. Pintar la supervivencia en función de la categoría sex. Qué se observa?
+```{r supervivencia-sexo-proporcion}
+qplot(
+  x = Sex, 
+  data = df,
+  fill = Survived,
+  geom = "bar",
+  main = "Supervivencia segun el Sexo",
+  xlab = "Sexo",
+  ylab = "Numeros de Pasajeros"
+)
+```
+## Conclusion: Se observa que las mujeres tuvieron una proporción de supervivencia mayor que los hombres. Esto indica que la variable Sex fue relevante en la supervivencia.
+
+## 7. Pintar la supervivencia en función de la categoría pclass. ¿Qué se observa?
+```{r supervivencia-Pclass}
+qplot(
+  x = Pclass,
+  data = df,
+  fill = Survived,
+  geom = "bar",
+  main = "Supervicencia segun la categoria de la clase",
+  xlab = "Clase",
+  ylab = "Numero de pasajeros"
+)
+
+```
+## Conclusion: Se observa que los pasajeros de primera clase tuvieron mayor supervivencia, mientras que los de tercera clase presentaron una menor proporción de supervivientes. Esto sugiere que la clase social o la localización dentro del barco pudo influir en la probabilidad de sobrevivir.
+
+## 8. Crear un histograma de age. Qué se observa?
+```{r histograma-edad}
+qplot(
+  x = Age,
+  data = df,
+  geom = "histogram",
+  bins = 30,
+  main = "Histograma de edad",
+  xlab = "Edad",
+  ylab = "Frecuencia"
+)
+```
+## Conclusion: La mayoría de pasajeros se concentra aproximadamente entre los 20 y 40 años. También hay niños y personas mayores, pero en menor cantidad. La variable Age contiene valores perdidos, por lo que algunos registros no aparecen en el histograma.
+
+## 9. Crea una agrupación de los datos usando dplyr de sex y pclass. Haz sumarios de media, conteo y mediana. Qué podrías decir de los resultados? Hay suficiente muestra para sacar conclusiones en todas las categorías creadas al combinar la edad y la clase?
+
+```{r agrupacion-dplyr}
+resumen_sex_pclass <- df %>%
+  group_by(Sex, Pclass) %>%
+  summarize(
+    media_edad = mean(Age, na.rm = TRUE),
+    conteo_total = n(),
+    conteo_edad_valida = sum(!is.na(Age)),
+    mediana_edad = median(Age, na.rm = TRUE),
+    .groups = "drop"
+  )
+resumen_sex_pclass
+```
+## Conclusion: Al agrupar los datos por sexo y clase, se observa que la edad media y la mediana varían entre los grupos. Los pasajeros de primera clase suelen presentar edades medias más altas que los de tercera clase.No todas las categorías tienen el mismo tamaño muestral. Además, existen valores perdidos en la variable Age. Por ello, las conclusiones son más fiables en los grupos con mayor número de observaciones válidas y deben interpretarse con cautela en los grupos con menor muestra.
+
+## Conclusión final
+##El análisis del dataset Titanic muestra que la supervivencia estuvo relacionada con variables como el sexo y la clase del pasajero. Las mujeres presentaron una mayor proporción de supervivencia que los hombres. Además, los pasajeros de primera clase tuvieron mejores resultados de supervivencia que los pasajeros de tercera clase. La distribución de edad muestra una mayor concentración de pasajeros adultos jóvenes, especialmente entre los 20 y 40 años. Sin embargo, la variable Age tiene valores perdidos, lo que limita parcialmente el análisis. La agrupación con dplyr por sexo y clase permite comparar medias, medianas y conteos entre categorías. Aunque los resultados muestran diferencias interesantes, no todos los grupos tienen el mismo tamaño de muestra. Por tanto, las conclusiones deben ser más cautelosas en los grupos con pocos datos válidos.
+
+ 
+ 
+ 
+ 
+ 
