@@ -1,41 +1,41 @@
-# Análise Exploratória do Dataset Titanic
+# Exploratory Analysis of the Titanic Dataset
 
-Este projeto apresenta uma análise exploratória do dataset **Titanic**, utilizando a linguagem R e o ambiente RStudio. O objetivo é carregar os dados, transformar variáveis categóricas em fatores, gerar gráficos exploratórios e produzir resumos estatísticos por grupos.
+This project presents an exploratory data analysis of the **Titanic** dataset using R and RStudio. The objective is to load the dataset, transform categorical variables into factors, create exploratory visualizations, and generate statistical summaries by group.
 
-## Objetivo
+## Objective
 
-O principal objetivo da atividade é analisar informações dos passageiros do Titanic, observando relações entre variáveis como idade, tarifa paga, sexo, classe da passagem, porto de embarque e sobrevivência.
+The main objective of this activity is to analyze information about Titanic passengers, observing relationships between variables such as age, fare, sex, passenger class, port of embarkation, and survival.
 
-A análise busca responder questões como:
+This analysis aims to answer questions such as:
 
-* Como a idade dos passageiros se distribui?
-* Existe relação entre tarifa paga e classe do passageiro?
-* A sobrevivência varia conforme o sexo?
-* A sobrevivência varia conforme a classe?
-* As médias e medianas de idade mudam entre grupos de sexo e classe?
+* How is passenger age distributed?
+* Is there a relationship between fare and passenger class?
+* Does survival vary according to sex?
+* Does survival vary according to passenger class?
+* Do the mean and median ages differ across sex and class groups?
 
-## Dataset utilizado
+## Dataset
 
-Foi utilizado o dataset `titanic_train`, disponível no pacote `titanic` do R.
+The dataset used in this project is `titanic_train`, available in the R package `titanic`.
 
-O conjunto de dados contém informações sobre passageiros do Titanic, incluindo variáveis como:
+The dataset contains information about Titanic passengers, including the following variables:
 
-* `PassengerId`: identificador do passageiro;
-* `Survived`: indica se o passageiro sobreviveu;
-* `Pclass`: classe da passagem;
-* `Name`: nome do passageiro;
-* `Sex`: sexo;
-* `Age`: idade;
-* `SibSp`: número de irmãos/cônjuges a bordo;
-* `Parch`: número de pais/filhos a bordo;
-* `Ticket`: número do bilhete;
-* `Fare`: tarifa paga;
-* `Cabin`: cabine;
-* `Embarked`: porto de embarque.
+* `PassengerId`: passenger identifier;
+* `Survived`: indicates whether the passenger survived;
+* `Pclass`: passenger class;
+* `Name`: passenger name;
+* `Sex`: passenger sex;
+* `Age`: passenger age;
+* `SibSp`: number of siblings or spouses aboard;
+* `Parch`: number of parents or children aboard;
+* `Ticket`: ticket number;
+* `Fare`: fare paid;
+* `Cabin`: cabin number;
+* `Embarked`: port of embarkation.
 
-## Pacotes utilizados
+## Packages Used
 
-Foram utilizados os seguintes pacotes em R:
+The following R packages were used:
 
 ```r
 library(titanic)
@@ -43,34 +43,34 @@ library(ggplot2)
 library(dplyr)
 ```
 
-O pacote `titanic` foi usado para carregar o dataset.
-O pacote `ggplot2` foi usado para gerar gráficos.
-O pacote `dplyr` foi usado para manipular e agrupar os dados.
+The `titanic` package was used to load the dataset.
+The `ggplot2` package was used to create visualizations.
+The `dplyr` package was used to manipulate and group the data.
 
-## Etapas da análise
+## Analysis Steps
 
-A análise foi desenvolvida em um arquivo R Markdown (`.Rmd`) e organizada nas seguintes etapas:
+The analysis was developed in an R Markdown file (`.Rmd`) and organized into the following steps:
 
-1. Carregamento das bibliotecas necessárias;
-2. Carregamento do dataset Titanic;
-3. Visualização inicial dos dados com `head()`, `dim()`, `str()` e `summary()`;
-4. Transformação de variáveis categóricas em fatores;
-5. Criação de fator ordenado para a variável `Pclass`;
-6. Gráfico de idade frente à tarifa;
-7. Gráfico de idade frente à tarifa com diferenciação por classe;
-8. Aplicação de faceting por sexo e porto de embarque;
-9. Boxplot da idade agrupada por sexo;
-10. Barplot da sobrevivência por classe;
-11. Análise da sobrevivência em função do sexo;
-12. Análise da sobrevivência em função da classe;
-13. Histograma da idade;
-14. Agrupamento com `dplyr` por sexo e classe, calculando média, contagem e mediana.
+1. Loading the required libraries;
+2. Loading the Titanic dataset;
+3. Initial data inspection using `head()`, `dim()`, `str()`, and `summary()`;
+4. Transforming categorical variables into factors;
+5. Creating an ordered factor for the `Pclass` variable;
+6. Creating a scatter plot of age versus fare;
+7. Creating a scatter plot of age versus fare colored by passenger class;
+8. Applying faceting by sex and port of embarkation;
+9. Creating a boxplot of age grouped by sex;
+10. Creating a bar plot of survival by passenger class;
+11. Analyzing survival according to sex;
+12. Analyzing survival according to passenger class;
+13. Creating a histogram of age;
+14. Grouping the data with `dplyr` by sex and passenger class, calculating mean, count, and median.
 
-## Transformação de variáveis
+## Variable Transformation
 
-As variáveis categóricas foram transformadas em fatores utilizando `lapply`, conforme solicitado na atividade. A variável `Pclass` foi tratada como fator ordenado, pois representa uma hierarquia entre primeira, segunda e terceira classe.
+Categorical variables were transformed into factors using `lapply`, as required in the activity. The `Pclass` variable was treated as an ordered factor because it represents a hierarchy between first, second, and third class.
 
-Exemplo:
+Example:
 
 ```r
 vars_factor <- c("Survived", "Sex", "Embarked")
@@ -80,59 +80,59 @@ df[vars_factor] <- lapply(df[vars_factor], factor)
 df$Pclass <- ordered(
   df$Pclass,
   levels = c(1, 2, 3),
-  labels = c("Primera", "Segunda", "Tercera")
+  labels = c("First", "Second", "Third")
 )
 ```
 
-## Principais análises gráficas
+## Main Visual Analyses
 
-Foram gerados diferentes gráficos para explorar o comportamento dos dados:
+Several visualizations were created to explore the dataset:
 
-* Gráfico de dispersão entre idade e tarifa;
-* Gráfico de dispersão entre idade e tarifa colorido por classe;
-* Gráfico com faceting por sexo e porto de embarque;
-* Boxplot da idade por sexo;
-* Barplot da sobrevivência por classe;
-* Barplot da sobrevivência por sexo;
-* Histograma da idade.
+* Scatter plot of age versus fare;
+* Scatter plot of age versus fare colored by passenger class;
+* Scatter plot with faceting by sex and port of embarkation;
+* Boxplot of age by sex;
+* Bar plot of survival by passenger class;
+* Bar plot of survival by sex;
+* Histogram of age.
 
-Esses gráficos permitiram observar padrões importantes, como maior concentração de tarifas baixas, maior tarifa média na primeira classe e diferenças de sobrevivência entre homens e mulheres.
+These visualizations helped identify important patterns, such as the concentration of lower fares, higher fares among first-class passengers, and differences in survival between men and women.
 
-## Agrupamento com dplyr
+## Grouping with dplyr
 
-Foi realizada uma análise agrupando os dados por `Sex` e `Pclass`, com o objetivo de calcular medidas estatísticas da idade em cada grupo.
+The data was grouped by `Sex` and `Pclass` in order to calculate statistical measures of age within each group.
 
 ```r
-resumen_sex_pclass <- df %>%
+summary_sex_pclass <- df %>%
   group_by(Sex, Pclass) %>%
   summarise(
-    media_edad = mean(Age, na.rm = TRUE),
-    conteo_total = n(),
-    conteo_edad_valida = sum(!is.na(Age)),
-    mediana_edad = median(Age, na.rm = TRUE),
+    mean_age = mean(Age, na.rm = TRUE),
+    total_count = n(),
+    valid_age_count = sum(!is.na(Age)),
+    median_age = median(Age, na.rm = TRUE),
     .groups = "drop"
   )
 ```
 
-Esse agrupamento permitiu comparar a idade média e a mediana entre homens e mulheres de diferentes classes.
+This grouping made it possible to compare the mean and median ages of men and women across different passenger classes.
 
-## Conclusões
+## Conclusions
 
-A análise mostra que a sobrevivência no Titanic esteve relacionada a variáveis como sexo e classe do passageiro. As mulheres apresentaram maior proporção de sobrevivência em relação aos homens. Além disso, os passageiros da primeira classe tiveram maior proporção de sobreviventes quando comparados aos passageiros da terceira classe.
+The analysis shows that survival on the Titanic was related to variables such as sex and passenger class. Women had a higher survival rate than men. In addition, first-class passengers had a higher proportion of survivors compared with third-class passengers.
 
-A distribuição da idade mostrou maior concentração de passageiros adultos jovens, especialmente entre 20 e 40 anos. No entanto, a variável `Age` possui valores ausentes, o que limita parcialmente algumas conclusões.
+The age distribution showed a higher concentration of young adult passengers, especially between 20 and 40 years old. However, the `Age` variable contains missing values, which partially limits some conclusions.
 
-A análise agrupada com `dplyr` mostrou diferenças entre os grupos formados por sexo e classe. Porém, nem todas as categorias possuem o mesmo número de observações, e alguns grupos possuem menos idades válidas. Portanto, as conclusões devem ser interpretadas com cautela, principalmente nos grupos com menor quantidade de dados.
+The grouped analysis with `dplyr` showed differences between the groups formed by sex and passenger class. However, not all categories have the same number of observations, and some groups have fewer valid age values. Therefore, conclusions should be interpreted carefully, especially for groups with smaller sample sizes.
 
-## Como executar o projeto
+## How to Run the Project
 
-Para executar a análise:
+To run the analysis:
 
-1. Abra o arquivo `.Rmd` no RStudio;
-2. Instale os pacotes necessários, caso ainda não estejam instalados;
-3. Execute os blocos de código individualmente ou clique em **Knit**;
-4. O RStudio irá gerar um relatório em formato HTML com os códigos, gráficos e interpretações.
+1. Open the `.Rmd` file in RStudio;
+2. Install the required packages if they are not already installed;
+3. Run the code chunks individually or click **Knit**;
+4. RStudio will generate an HTML report with the code, plots, and interpretations.
 
-## Autor
+## Author
 
-Atividade desenvolvida como parte do estudo de análise de dados com R, utilizando o dataset Titanic.
+Activity developed as part of a data analysis study using R and the Titanic dataset.
